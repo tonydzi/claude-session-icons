@@ -1,5 +1,58 @@
 # claude-session-icons
 
+Adds a small category icon to the front of every Claude Desktop session title, so a long sidebar is easy to scan.
+
+**Who it's for:** people who run many Claude Desktop (Code tab) sessions and lose track of them.
+**What you get:** titles like `⚙️ Nightly debt sweeper` or `💰 Article draft`, one icon per kind of work, picked by keyword rules you can edit.
+
+## Quick start
+1. Install Python 3 (no packages needed) and clone the repo: `git clone https://github.com/tonydzi/claude-session-icons`
+2. See the icon alphabet: `python session_groups.py groups`
+3. Ask Claude to apply the plan. The script only prints a rename plan. Claude renames each session with the app's own `set_session_title` tool, using `SKILL.md`.
+
+**Done when:** `python session_groups.py plan --limit 5` prints JSON with a `new_title` that starts with an icon, and the renamed sessions show the icon in your sidebar.
+
+> Want an AI agent to do it for you? Paste this to Claude Code / Codex / Cursor:
+> "Read the 'For AI agents' section of https://github.com/tonydzi/claude-session-icons and set it up for me."
+
+## For AI agents
+
+### Preconditions
+- Python 3 (checked with 3.12), standard library only. Windows, macOS or Linux.
+- Claude Desktop installed (Code tab). The engine reads the app's own session files. `CLAUDE_DESKTOP_DIR` overrides the folder.
+- Renaming needs the `set_session_title` MCP tool inside a Claude Desktop session. A headless `claude -p` run can only print the plan.
+- Ask the human: whether to change the icon alphabet and keyword rules (`RULES`, `FINAL`, `ICON` at the top of `session_groups.py`) before renaming.
+
+### Install
+```
+git clone https://github.com/tonydzi/claude-session-icons
+cd claude-session-icons
+```
+`SKILL.md` is the agent skill. Copy it into your agent's skills folder only if the human asks. Ask the human where that folder is.
+
+### Configure
+- Optional env var `CLAUDE_DESKTOP_DIR`: app data folder (defaults: `%APPDATA%/Claude` on Windows, `~/Library/Application Support/Claude` on macOS, `~/.config/Claude` on Linux).
+- Edit `RULES`, `FINAL`, `ICON` at the top of `session_groups.py` for your own categories.
+
+### Verify
+```
+python _test_session_groups.py
+```
+Expected: last line `OK 17/17`, exit code 0 (real run 2026-11-13: yes). It does not read the app folder.
+Optional: `python claude_desktop_gate_probe.py` exits 0 if the app's `ccd_sidebar` gate is ON, 1 if OFF or absent, 2 if its cache is unreadable.
+
+### Uninstall / rollback
+Delete the cloned folder. The script never edits app files. To undo renames, set the old titles back with `set_session_title` (the plan output lists each old `title`).
+
+### Rules for the agent
+- Do not edit the app's JSON files by hand. The running app rewrites them from memory and your change is lost.
+- Never guess a category. If the rules cannot classify a title, leave `❓`.
+- Keep user markers such as `!!!` or `+++` at the front of a title. The icon goes after them.
+- Rename in batches (about 20 per turn). Skip "Session not found" silently.
+- Plan output contains private session titles. Do not paste it into public places.
+
+## Details
+
 Put a one-character category icon at the front of every Claude Desktop session title, so a sidebar of 900 sessions becomes readable at a glance.
 
 ```
@@ -12,7 +65,7 @@ Put a one-character category icon at the front of every Claude Desktop session t
 
 ## Why this exists
 
-Claude Desktop ships sidebar groups, and the app has internal MCP tools to move sessions between them (`ccd_sidebar.move_sessions`, `create_group`, `set_pinned`). On our account those tools never appear: they sit behind a server feature gate that is simply absent from the feature payload the app downloads. The request to open them is [anthropics/claude-code#92621](https://github.com/anthropics/claude-code/issues/92621) (filed by @jaredfowkes); our measurement of the missing gate is [in that thread](https://github.com/anthropics/claude-code/issues/92621#issuecomment-5584617095).
+Claude Desktop ships sidebar groups, and the app has internal MCP tools to move sessions between them (`ccd_sidebar.move_sessions`, `create_group`, `set_pinned`). On our account those tools never appear: they sit behind a server feature gate that is simply absent from the feature payload the app downloads. The request to open them is [anthropics/claude-code#92621](https://github.com/anthropics/claude-code/issues/92621) (filed by @jaredfowkes); our measurement of the missing gate is in that thread (the comment by tonydzi).
 
 Until the gate opens, the only writable handle on a session from inside a session is its **title**. So the category lives there, as an icon. One character instead of a `[Category]` word that ate 8-10 characters of a name that was already too long for the sidebar column.
 
