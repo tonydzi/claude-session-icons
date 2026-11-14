@@ -6,11 +6,11 @@ Adds a small category icon to the front of every Claude Desktop session title, s
 **What you get:** titles like `⚙️ Nightly debt sweeper` or `💰 Article draft`, one icon per kind of work, picked by keyword rules you can edit.
 
 ## Quick start
-1. Install Python 3 (no packages needed) and clone the repo: `git clone https://github.com/tonydzi/claude-session-icons`
+1. Have Claude Desktop installed and used at least once (every command, including `groups`, reads its config and exits with `CONFIG-NOT-FOUND` otherwise). Install Python 3 (no packages needed) and clone the repo: `git clone https://github.com/tonydzi/claude-session-icons`
 2. See the icon alphabet: `python session_groups.py groups`
 3. Ask Claude to apply the plan. The script only prints a rename plan. Claude renames each session with the app's own `set_session_title` tool, using `SKILL.md`.
 
-**Done when:** `python session_groups.py plan --limit 5` prints JSON with a `new_title` that starts with an icon, and the renamed sessions show the icon in your sidebar.
+**Done when:** `python session_groups.py plan --limit 5` prints JSON with a `new_title` that starts with an icon, and the renamed sessions show the icon in your sidebar. The plan lists only sessions that have no icon yet, so after everything is renamed it prints `[]`: that is success, not a failure.
 
 > Want an AI agent to do it for you? Paste this to Claude Code / Codex / Cursor:
 > "Read the 'For AI agents' section of https://github.com/tonydzi/claude-session-icons and set it up for me."
@@ -38,7 +38,7 @@ cd claude-session-icons
 ```
 python _test_session_groups.py
 ```
-Expected: last line `OK 17/17`, exit code 0 (real run 2026-11-13: yes). It does not read the app folder.
+Expected: last line `OK 17/17`, exit code 0 (real run 2026-11-13: yes). It does not read the app folder, so it passes even if Claude Desktop is missing. To prove the app folder is found, run `python session_groups.py groups`: it prints the icon list, or `CONFIG-NOT-FOUND` (set `CLAUDE_DESKTOP_DIR`).
 Optional: `python claude_desktop_gate_probe.py` exits 0 if the app's `ccd_sidebar` gate is ON, 1 if OFF or absent, 2 if its cache is unreadable.
 
 ### Uninstall / rollback
