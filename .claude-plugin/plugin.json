@@ -1,0 +1,22 @@
+{
+  "name": "session-icons",
+  "version": "1.0.0",
+  "description": "One-character category icons in Claude Desktop session titles: a keyword-rule engine prints a rename plan, the agent applies it with set_session_title.",
+  "author": {
+    "name": "Anton Dziatkovskii / Palo Alto AI Research Lab",
+    "url": "https://github.com/tonydzi"
+  },
+  "homepage": "https://github.com/tonydzi/claude-session-icons",
+  "repository": "https://github.com/tonydzi/claude-session-icons",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-desktop",
+    "sessions",
+    "agent-skills",
+    "productivity"
+  ],
+  "skills": [
+    "./"
+  ]
+}

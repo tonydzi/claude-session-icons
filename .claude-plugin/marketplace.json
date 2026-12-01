@@ -1,0 +1,19 @@
+{
+  "name": "session-icons",
+  "description": "Readable Claude Desktop sidebar: a category icon at the front of every session title.",
+  "owner": {
+    "name": "Anton Dziatkovskii / Palo Alto AI Research Lab",
+    "url": "https://github.com/tonydzi"
+  },
+  "plugins": [
+    {
+      "name": "session-icons",
+      "source": "./",
+      "description": "One-character category icons in Claude Desktop session titles: a keyword-rule engine prints a rename plan, the agent applies it with set_session_title.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Anton Dziatkovskii / Palo Alto AI Research Lab"
+      }
+    }
+  ]
+}

@@ -12,6 +12,13 @@ Adds a small category icon to the front of every Claude Desktop session title, s
 
 **Done when:** `python session_groups.py plan --limit 5` prints JSON with a `new_title` that starts with an icon, and the renamed sessions show the icon in your sidebar. The plan lists only sessions that have no icon yet, so after everything is renamed it prints `[]`: that is success, not a failure.
 
+### Install as a Claude Code plugin
+```
+/plugin marketplace add tonydzi/claude-session-icons
+/plugin install session-icons@session-icons
+```
+Or with the skills CLI: `npx skills add tonydzi/claude-session-icons`
+
 > Want an AI agent to do it for you? Paste this to Claude Code / Codex / Cursor:
 > "Read the 'For AI agents' section of https://github.com/tonydzi/claude-session-icons and set it up for me."
 
